@@ -400,10 +400,10 @@
       ],
       "author": "mosen[https://github.com/mosenwoek], moyan[https://t.me/tgxiaoxizf_bot]",
       "repo": "https://github.com/mosenwoek/proxy_app",
-      "icon": "https://openminds.one/favicon.ico",
+      "icon": "https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/openminds.png",
       "icons": [
-        "https://openminds.one/favicon.ico",
-        "https://openminds.one/favicon.ico"
+        "https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/openminds.png",
+        "https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/openminds.png"
       ],
       "script": "https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/OpenMinds_Task.js"
     }
