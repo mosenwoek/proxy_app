@@ -1,0 +1,42 @@
+#!name=OpenMinds 每日额度
+#!desc=自动领取 OpenMinds 公益站每日免费额度（$200/天）。首次需在浏览器登录一次，脚本会自动抓取凭证，之后每天定时自动领取。登录页有 Cloudflare 人机验证，只能手动过一次。
+#!author=mosen[https://github.com/mosenwoek], moyan[https://t.me/tgxiaoxizf_bot]
+#!homepage=https://openminds.one
+#!icon=https://openminds.one/favicon.ico
+#!tag=签到,工具
+#!loon_version=3.5.1(983)
+#!date=2026-12-06
+#!type=normal
+
+# ─────────────────────────────────────────────────────────────
+#  【使用流程】
+#  1) 装上插件，打开 MitM
+#  2) 用浏览器打开 https://openminds.one 登录一次（人机验证手动过）
+#     → 脚本自动拦截登录响应，抓取 access_token / refresh_token
+#     → 弹出「✅ 抓取成功」
+#  3) 之后每天定时自动领取，无需再登录
+#
+#  【为什么抓取 + 签到一体】
+#  登录接口有 Cloudflare Turnstile，纯脚本过不了。
+#  但 /api/v1/auth/refresh 没有验证，而且会轮换 refresh_token
+#  → 抓一次长期有效（refresh_token 通常 30 天以上）
+#
+#  【无需抓包开关】拦截规则常开，登录/刷新时自动更新 token
+# ─────────────────────────────────────────────────────────────
+
+[Argument]
+om_debug = switch,false,tag=调试日志,desc=打开后输出接口调用详情
+om_rewards = switch,true,tag=顺带领取邀请奖励,desc=每天签到时额外尝试领取邀请返利
+
+[Script]
+
+# ── 阶段一：抓取凭证（登录 / 刷新时触发）──────────────
+# 两个接口都会返回新 token，任一命中都能更新凭证库
+response if ${url} ~= /^https:\/\/openminds\.one\/api\/v1\/auth\/(login|refresh)(\/|$|\?)/ then script("https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/OpenMinds_Task.js", {${om_debug}}) with tag="OpenMinds·抓取凭证", requires_body=true, timeout=20
+
+# ── 阶段二：每日领取（cron）──────────────────────────
+# 默认每天 00:05（北京时间 0 点刷新额度，错开 5 分钟避免站点高峰）
+cron "5 0 * * *" then script("https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/OpenMinds_Task.js", {${om_debug}, ${om_rewards}}) with tag="OpenMinds·每日领取", timeout=60
+
+[MitM]
+hostname = %APPEND% openminds.one
