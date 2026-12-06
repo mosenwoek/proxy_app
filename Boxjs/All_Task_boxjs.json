@@ -4,7 +4,7 @@
   "author": "@Aswoth, @luckyday, BoxJS适配 @mosen",
   "icon": "https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/mosen.png",
   "repo": "https://github.com/mosenwoek/proxy_app",
-  "updateTime": "2026-10-28 04:30:00",
+  "updateTime": "2026-12-06 13:30:00",
   "apps": [
     {
       "id": "mosen.pingme",
@@ -329,6 +329,83 @@
         "https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/kuwo.png",
         "https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/kuwo.png"
       ]
+    },
+    {
+      "id": "mosen.openminds",
+      "name": "OpenMinds 每日额度",
+      "keys": [
+        "openminds_refresh_token",
+        "openminds_access_token",
+        "openminds_saved_at",
+        "openminds_clear",
+        "openminds_debug",
+        "openminds_claim_rewards"
+      ],
+      "settings": [
+        {
+          "id": "openminds_saved_at",
+          "name": "凭证更新时间",
+          "val": "",
+          "type": "text",
+          "desc": "脚本自动写入。显示最后一次抓到 token 的时间，只读用途"
+        },
+        {
+          "id": "openminds_refresh_token",
+          "name": "刷新凭证（自动抓取）",
+          "val": "",
+          "type": "text",
+          "desc": "登录 openminds.one 后脚本自动保存。也可手动粘贴（从浏览器 localStorage 的 refresh_token 复制）。⚠️ 含账号凭证，勿分享备份"
+        },
+        {
+          "id": "openminds_claim_rewards",
+          "name": "顺带领取邀请奖励",
+          "val": "true",
+          "type": "selects",
+          "items": [
+            {
+              "key": "true",
+              "label": "开启"
+            },
+            {
+              "key": "false",
+              "label": "关闭"
+            }
+          ],
+          "desc": "每天签到时额外尝试领取邀请返利（有可领的才会成功，没有会静默跳过）"
+        },
+        {
+          "id": "openminds_debug",
+          "name": "调试日志",
+          "val": "false",
+          "type": "selects",
+          "items": [
+            {
+              "key": "false",
+              "label": "关闭"
+            },
+            {
+              "key": "true",
+              "label": "开启"
+            }
+          ],
+          "desc": "开启后输出接口调用详情、token 长度、HTTP 状态码，便于排查"
+        },
+        {
+          "id": "openminds_clear",
+          "name": "清空凭证",
+          "val": false,
+          "type": "boolean",
+          "desc": "开启后运行一次脚本会清空所有凭证并自动复位，之后需重新登录抓取"
+        }
+      ],
+      "author": "mosen[https://github.com/mosenwoek], moyan[https://t.me/tgxiaoxizf_bot]",
+      "repo": "https://github.com/mosenwoek/proxy_app",
+      "icon": "https://openminds.one/favicon.ico",
+      "icons": [
+        "https://openminds.one/favicon.ico",
+        "https://openminds.one/favicon.ico"
+      ],
+      "script": "https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/OpenMinds_Task.js"
     }
   ]
 }
