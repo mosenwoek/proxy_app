@@ -374,7 +374,8 @@ async function checkin() {
     const body = (res.lines || []).concat(["📌 " + res.msg]).join("\n");
     const title = res.claimed ? "✅ 领取成功" : (res.amount > 0 ? "✅ 今日已领" : "ℹ️ 无需领取");
 
-    notify(NAME + " 每日额度", title, body, { openUrl: BASE + "/custom/claim" });
+    // 不设 openUrl：点击通知走 Loon 默认行为（打开 App，脚本记录里能看到日志）
+    notify(NAME + " 每日额度", title, body);
 
     // 日志里完整打印一份
     console.log("[DATA] " + res.msg);
