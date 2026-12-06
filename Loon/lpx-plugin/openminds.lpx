@@ -2,7 +2,7 @@
 #!desc=自动领取 OpenMinds 公益站每日免费额度（$200/天）。首次需在浏览器登录一次，脚本会自动抓取凭证，之后每天定时自动领取。登录页有 Cloudflare 人机验证，只能手动过一次。
 #!author=mosen[https://github.com/mosenwoek], moyan[https://t.me/tgxiaoxizf_bot]
 #!homepage=https://openminds.one
-#!icon=https://openminds.one/favicon.ico
+#!icon=https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/openminds.png
 #!tag=签到,工具
 #!loon_version=3.5.1(983)
 #!date=2026-12-06
