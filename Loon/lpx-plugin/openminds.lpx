@@ -14,18 +14,23 @@
 #  2) 用浏览器打开 https://openminds.one 登录一次（人机验证手动过）
 #     → 脚本自动拦截登录响应，抓取 access_token / refresh_token
 #     → 弹出「✅ 抓取成功」
-#  3) 之后每天定时自动领取，无需再登录
+#  3) 之后每天按时自动领取，无需再登录
 #  4) 抓完可以关掉「抓取凭证」开关（省一次脚本执行），换账号时再打开
 #
 #  【为什么抓取 + 签到一体】
 #  登录接口有 Cloudflare Turnstile，纯脚本过不了。
 #  但 /api/v1/auth/refresh 没有验证，而且会轮换 refresh_token
 #  → 抓一次长期有效（refresh_token 通常 30 天以上）
+#
+#  【点击通知】
+#  通知点击走 Loon 默认行为（打开 App → 脚本记录里能看到执行日志）。
+#  Loon 官方 scheme 表没有直达脚本记录的路径，所以不设 openUrl。
 # ─────────────────────────────────────────────────────────────
 
 [Argument]
 om_capture = switch,true,tag=抓取凭证,desc=拦截登录/刷新响应自动保存 token。抓完可关掉省性能，换账号时再打开
 om_claim = switch,true,tag=每日领取,desc=关闭后 cron 不再执行，只保留抓取
+om_cron = input,"5 0 * * *",type=string,tag=领取定时,desc=五段 Cron：分 时 日 月 周。默认每天 00:05（北京时间 0 点刷新额度）
 om_debug = switch,false,tag=调试日志,desc=打开后输出接口调用详情
 om_rewards = switch,true,tag=顺带领取邀请奖励,desc=每天签到时额外尝试领取邀请返利
 
@@ -36,10 +41,10 @@ om_rewards = switch,true,tag=顺带领取邀请奖励,desc=每天签到时额外
 # enable=${om_capture} —— 插件里的「抓取凭证」开关
 response if ${url} ~= /^https:\/\/openminds\.one\/api\/v1\/auth\/(login|refresh)(\/|$|\?)/ then script("https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/OpenMinds_Task.js", {${om_debug}}) with enable=${om_capture}, tag="OpenMinds·抓取凭证", requires_body=true, timeout=20
 
-# ── 阶段二：每日领取（cron）──────────────────────────
-# 默认每天 00:05（北京时间 0 点刷新额度，错开 5 分钟避免站点高峰）
+# ── 阶段二：每日领取（cron，时间可在设置里改）──────────
+# ${om_cron} —— 插件里的「领取定时」，格式：分 时 日 月 周
 # enable=${om_claim} —— 插件里的「每日领取」开关
-cron "5 0 * * *" then script("https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/OpenMinds_Task.js", {${om_debug}, ${om_rewards}}) with enable=${om_claim}, tag="OpenMinds·每日领取", timeout=60
+cron ${om_cron} then script("https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/OpenMinds_Task.js", {${om_debug}, ${om_rewards}}) with enable=${om_claim}, tag="OpenMinds·每日领取", timeout=60
 
 [MitM]
 hostname = %APPEND% openminds.one
