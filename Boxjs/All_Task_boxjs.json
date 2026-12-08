@@ -4,7 +4,7 @@
   "author": "@Aswoth, @luckyday, BoxJS适配 @mosen",
   "icon": "https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/mosen.png",
   "repo": "https://github.com/mosenwoek/proxy_app",
-  "updateTime": "2026-12-06 13:30:00",
+  "updateTime": "2026-12-08 12:00:00",
   "apps": [
     {
       "id": "mosen.pingme",
@@ -406,6 +406,40 @@
         "https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/openminds.png"
       ],
       "script": "https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/OpenMinds_Task.js"
+    },
+    {
+      "id": "mosen.camera",
+      "name": "Camera Connect VIP",
+      "keys": [
+        "camera_debug"
+      ],
+      "settings": [
+        {
+          "id": "camera_debug",
+          "name": "调试日志",
+          "val": "false",
+          "type": "selects",
+          "items": [
+            {
+              "key": "false",
+              "label": "关闭"
+            },
+            {
+              "key": "true",
+              "label": "开启"
+            }
+          ],
+          "desc": "开启后输出每次拦截的改写详情，便于排查"
+        }
+      ],
+      "author": "mosen[https://github.com/mosenwoek], moyan[https://t.me/tgxiaoxizf_bot]",
+      "repo": "https://github.com/mosenwoek/proxy_app",
+      "script": "https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/camera_vip.js",
+      "icon": "https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/camera.png",
+      "icons": [
+        "https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/camera.png",
+        "https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/camera.png"
+      ]
     }
   ]
 }
