@@ -1,0 +1,47 @@
+#!name=Camera Connect VIP
+#!desc=Camera Connect（传统相机 App）VIP 解锁。修复了原脚本无 try/catch 导致空响应时请求卡死、App 断网的问题。
+#!author=mosen[https://github.com/mosenwoek], moyan[https://t.me/tgxiaoxizf_bot]
+#!homepage=https://github.com/mosenwoek/proxy_app
+#!icon=https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/camera.png
+#!tag=工具,解锁
+#!loon_version=3.5.1(983)
+#!date=2026-12-08
+#!type=normal
+
+# ─────────────────────────────────────────────────────────────
+#  【这个版本修了什么】
+#
+#  原脚本：
+#      let body = $response.body;
+#      let obj = JSON.parse(body);     ← 无 try/catch
+#      ...
+#
+#  问题链：
+#     App 请求某个接口 → 响应体为空（超时/404/非 JSON）
+#     → JSON.parse("") 抛异常
+#     → $done 永远不被调用
+#     → Loon 一直挂起这个请求
+#     → App 认为「加载失败」，整片功能断网
+#
+#  HAR 实测证据（traditional-opera.meappstore.top）：
+#     14 个请求，7 个 status=0（超时 2000ms），全是空响应体
+#     helpCenter / statisticalInfo 等接口被无差别命中
+#
+#  本版三处修复：
+#     1. 所有可能抛异常的地方都包 try/catch，任何情况都保证 $done 被调用
+#     2. 只匹配真正返回 VIP 字段的 2 个接口
+#     3. 只在字段【确实存在】时才改，不凭空添加
+# ─────────────────────────────────────────────────────────────
+
+[Argument]
+cc_debug = switch,false,tag=调试日志,desc=打开后输出每次拦截至改写的详情
+
+[Script]
+
+# 只匹配真正含 vip 字段的两个接口
+# getConfigAll → 应用配置（VIP 状态在这里）
+# iosUserLogin → 登录响应（用户 VIP 状态）
+response if ${url} ~= /^https?:\/\/traditional-opera\.meappstore\.top\/camera\/api\/(configAll\/getConfigAll|users\/iosUserLogin)(\?|$)/i then script("https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/camera_vip.js", {${cc_debug}}) with requires_body=true, timeout=10, tag="CameraConnect·VIP"
+
+[MitM]
+hostname = %APPEND% traditional-opera.meappstore.top
