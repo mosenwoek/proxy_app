@@ -1,0 +1,43 @@
+#!name=拼多多打卡
+#!desc=拼多多百亿补贴每日自动打卡。打开拼多多百亿补贴会员页一次自动抓取登录凭证，之后每天定时打卡。
+#!author=mosen[https://github.com/mosenwoek], moyan[https://t.me/tgxiaoxizf_bot]
+#!homepage=https://github.com/mosenwoek/proxy_app
+#!icon=https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/pinduoduo.png
+#!tag=签到,工具
+#!loon_version=3.5.1(983)
+#!date=2026-12-19
+#!type=normal
+
+# ─────────────────────────────────────────────────────────────
+#  原版：TG@ZenMoFiShi (ZenmoFeiShi/Qx) 的 QX snippet
+#  适配：Loon Script v2 语法 + $httpClient/$notification/$persistentStore
+#
+#  【使用流程】
+#  1) 装上插件，打开 MitM
+#  2) 打开拼多多 → 百亿补贴 → 会员打卡页（tandy_vase.html）
+#     → 自动抓取 CJK/Cookie，弹「CK 获取成功」
+#  3) 每天 08:18 自动打卡
+#
+#  【抓取开关】抓完可以关掉省性能，换号/掉 CK 时再打开
+# ─────────────────────────────────────────────────────────────
+
+[Argument]
+pd_capture = switch,true,tag=抓取凭证,desc=拦截拼多多请求自动保存 Cookie。抓完可关掉，掉 CK 时再打开
+pd_claim = switch,true,tag=每日打卡,desc=关闭后 cron 不再执行
+pd_cron = input,"18 8 * * *",type=string,tag=打卡定时,desc=五段 Cron：分 时 日 月 周。默认每天 08:18
+pd_debug = switch,false,tag=调试日志
+
+[Script]
+
+# ── 抓取凭证（request header 阶段，不读 body）──────────────
+request if ${url} ~= /^https:\/\/m\.pinduoduo\.net\// then script("https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/pinduoduo_Task.js", {${pd_debug}}) with enable=${pd_capture}, tag="拼多多·抓取", timeout=20
+
+request if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\// then script("https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/pinduoduo_Task.js", {${pd_debug}}) with enable=${pd_capture}, tag="拼多多·抓取", timeout=20
+
+request if ${url} ~= /^https:\/\/mobile\.yangkeduo\.com\// then script("https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/pinduoduo_Task.js", {${pd_debug}}) with enable=${pd_capture}, tag="拼多多·抓取", timeout=20
+
+# ── 每日打卡（cron）───────────────────────────────────────
+cron ${pd_cron} then script("https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/pinduoduo_Task.js", {${pd_debug}}) with enable=${pd_claim}, tag="拼多多·打卡", timeout=120
+
+[MitM]
+hostname = %APPEND% m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
