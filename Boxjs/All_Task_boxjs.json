@@ -4,7 +4,7 @@
   "author": "@Aswoth, @luckyday, BoxJS适配 @mosen",
   "icon": "https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/mosen.png",
   "repo": "https://github.com/mosenwoek/proxy_app",
-  "updateTime": "2026-12-08 12:10:00",
+  "updateTime": "2026-12-19 14:50:00",
   "apps": [
     {
       "id": "mosen.pingme",
@@ -439,6 +439,30 @@
       "icons": [
         "https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/camera.png",
         "https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/camera.png"
+      ]
+    },
+    {
+      "id": "mosen.pinduoduo",
+      "name": "拼多多打卡",
+      "keys": [
+        "pdd_qx_state_v1"
+      ],
+      "settings": [
+        {
+          "id": "pdd_qx_state_v1",
+          "name": "登录凭证（自动抓取）",
+          "val": "",
+          "type": "textarea",
+          "desc": "自动从拼多多 App 抓取的 Cookie/Token 状态（JSON），勿手动改。打开拼多多 → 百亿补贴会员打卡页一次即可自动写入；CK 失效时重新打开该页一次"
+        }
+      ],
+      "author": "TG@ZenMoFiShi, 适配 mosen[https://github.com/mosenwoek], moyan[https://t.me/tgxiaoxizf_bot]",
+      "repo": "https://github.com/mosenwoek/proxy_app",
+      "script": "https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/pinduoduo_Task.js",
+      "icon": "https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/pinduoduo.png",
+      "icons": [
+        "https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/pinduoduo.png",
+        "https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/pinduoduo.png"
       ]
     }
   ]
