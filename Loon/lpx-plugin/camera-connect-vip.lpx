@@ -1,7 +1,9 @@
 #!name=Camera Connect VIP
-#!desc=Camera Connect（传统相机 App）VIP 解锁。修复了原脚本无 try/catch 导致空响应时请求卡死、App 断网的问题。
+#!desc=Camera Connect（传统相机 App）VIP 解锁。修复了原脚本无 try/catch 导致空响应时请求卡死、App 断网的问题。「主页」直达 App Store 下载页。
 #!author=mosen[https://github.com/mosenwoek], moyan[https://t.me/tgxiaoxizf_bot]
-#!homepage=https://github.com/mosenwoek/proxy_app
+#!homepage=https://apps.apple.com/cn/app/id1462045898
+#!openUrl=camera-connect://
+#!feedback=https://t.me/tgxiaoxizf_bot
 #!icon=https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/camera.png
 #!tag=工具,解锁
 #!loon_version=3.5.1(983)
