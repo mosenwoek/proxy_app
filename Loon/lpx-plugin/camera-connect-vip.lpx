@@ -44,4 +44,4 @@ cc_debug = switch,false,tag=调试日志,desc=打开后输出每次拦截至改�
 response if ${url} ~= /^https?:\/\/traditional-opera\.meappstore\.top\/camera\/api\/(configAll\/getConfigAll|users\/iosUserLogin)(\?|$)/i then script("https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/camera-connect_vip.js", {${cc_debug}}) with requires_body=true, timeout=10, tag="CameraConnect·VIP"
 
 [MitM]
-hostname = %APPEND% traditional-opera.meappstore.top
+hostname = traditional-opera.meappstore.top
