@@ -1,7 +1,9 @@
 #!name=OpenMinds 每日额度
-#!desc=自动领取 OpenMinds 公益站每日免费额度（$200/天）。首次需在浏览器登录一次，脚本会自动抓取凭证，之后每天定时自动领取。登录页有 Cloudflare 人机验证，只能手动过一次。
+#!desc=自动领取 OpenMinds 公益站每日免费额度（$200/天）。首次需在浏览器登录一次（点插件右上角…或「主页」直达登录页），脚本会自动抓取凭证，之后每天定时自动领取。登录页有 Cloudflare 人机验证，只能手动过一次。
 #!author=mosen[https://github.com/mosenwoek], moyan[https://t.me/tgxiaoxizf_bot]
-#!homepage=https://openminds.one
+#!homepage=https://openminds.one/custom/claim
+#!openUrl=https://openminds.one/custom/claim
+#!feedback=https://t.me/tgxiaoxizf_bot
 #!icon=https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/openminds.png
 #!tag=签到,工具
 #!loon_version=3.5.1(983)
