@@ -1,5 +1,5 @@
 #!name=PingMe & WeTalk 签到
-#!desc=双站每日签到 + 视频任务，支持多账号与自定义定时。账号数据存 BoxJS，跨 App 共享，不用重复抓包。
+#!desc=双站每日签到 + 视频任务，支持多账号与自定义定时。账号数据存 BoxJS，跨 App 共享。多账号：打开获取token开关登录不同账号后进「我的」页；⚠️不要在App内退出登录，要卸载重装再登下一个号。
 #!author=mosen[https://github.com/mosenwoek],moyan[https://t.me/tgxiaoxizf_bot]
 #!openUrl=https://apps.apple.com/us/app/wetalk-%E5%9B%BD%E9%99%85%E9%95%BF%E9%80%94%E7%94%B5%E8%AF%9D-%E7%9F%AD%E4%BF%A1-%E5%BD%A9%E4%BF%A1-%E7%94%B5%E8%AF%9D%E5%BD%95%E9%9F%B3/id455447012?l=zh-Hans-CN
 #!feedback=https://t.me/tgxiaoxizf_bot
@@ -20,6 +20,12 @@
 #   3. 关掉抓 Token 开关（不然每次开 App 都会重写一次，无害但没必要）
 #   4. 换账号：卸载 App 重装 → 登录下一个号 → 再进「我的」
 #      ⚠️ 不要点 App 内的"退出登录"，那样抓不到新号
+#
+#  多账号使用方法（PingMe / WeTalk 通用）
+#  ──────────────────────────────
+#   打开获取token开关 → 登录不同的账号 → 点击「我的」页面。
+#   ⚠️ 不要从 App 里面直接退出登录 —— 卸载 App 重新安装，
+#   登录另一个需要签到的账号，以此类推。
 #
 #  抓 Token 的实现
 #  ──────────────
