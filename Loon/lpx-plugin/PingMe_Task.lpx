@@ -1,9 +1,9 @@
 #!name=PingMe & WeTalk 签到
 #!desc=双站每日签到 + 视频任务，支持多账号与自定义定时。账号数据存 BoxJS，跨 App 共享，不用重复抓包。
 #!author=mosen[https://github.com/mosenwoek],moyan[https://t.me/tgxiaoxizf_bot]
-#!openUrl=https://apps.apple.com/cn/app/pingme/id6772726277
+#!openUrl=https://apps.apple.com/us/app/wetalk-%E5%9B%BD%E9%99%85%E9%95%BF%E9%80%94%E7%94%B5%E8%AF%9D-%E7%9F%AD%E4%BF%A1-%E5%BD%A9%E4%BF%A1-%E7%94%B5%E8%AF%9D%E5%BD%95%E9%9F%B3/id455447012?l=zh-Hans-CN
 #!feedback=https://t.me/tgxiaoxizf_bot
-#!homepage=https://apps.apple.com/cn/app/pingme/id6772726277
+#!homepage=https://apps.apple.com/us/app/pingme-%E7%BE%8E%E5%8A%A0%E8%8B%B1%E6%BE%B3%E6%B8%AF%E7%AC%AC%E4%BA%8C%E7%94%B5%E8%AF%9D%E5%8F%B7%E7%A0%81-%E6%8E%A5%E6%94%B6%E9%AA%8C%E8%AF%81%E7%A0%81%E7%94%B5%E8%AF%9D%E5%B0%8F%E5%8F%B7/id1444762648?l=zh-Hans-CN
 #!icon=https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/PingMe.png
 #!tag=签到,工具
 #!loon_version=3.5.1(983)
