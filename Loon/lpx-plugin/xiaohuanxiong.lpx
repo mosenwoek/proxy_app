@@ -36,4 +36,4 @@ request if ${url} ~= /^https:\/\/xiaohuanxiong\.com\/v1\/(chat\/completions|mode
 cron ${xhx_cron} then script("https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/js/raccoon-openai.js", {${nation}, ${phone}, ${password}, ${token}, ${notify}}) with tag="小浣熊签到", timeout=120
 
 [Mitm]
-hostname = %APPEND% xiaohuanxiong.com
+hostname = xiaohuanxiong.com
