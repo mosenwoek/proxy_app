@@ -1,7 +1,9 @@
 #!name=拼多多打卡
-#!desc=拼多多百亿补贴每日自动打卡。打开拼多多百亿补贴会员页一次自动抓取登录凭证，之后每天定时打卡。
+#!desc=拼多多百亿补贴每日自动打卡。打开拼多多百亿补贴会员页一次自动抓取登录凭证，之后每天定时打卡。抓取页入口：点插件「主页」直达（拼多多 App 内也可）。
 #!author=mosen[https://github.com/mosenwoek], moyan[https://t.me/tgxiaoxizf_bot]
-#!homepage=https://github.com/mosenwoek/proxy_app
+#!homepage=https://m.pinduoduo.net/tandy_vase.html?__rp_name=xbrand_points_landing&_pdd_fs=1&_pdd_tc=ffffff&_pdd_sbs=1&access_from=home&anchor_module=point_sign_module
+#!openUrl=pinduoduo://com.xunmeng.pinduoduo
+#!feedback=https://t.me/tgxiaoxizf_bot
 #!icon=https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/pinduoduo.png
 #!tag=签到,工具
 #!loon_version=3.5.1(983)
