@@ -40,4 +40,4 @@ request if ${url} ~= /^https:\/\/mobile\.yangkeduo\.com\// then script("https://
 cron ${pd_cron} then script("https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/pinduoduo_Task.js", {${pd_debug}}) with enable=${pd_claim}, tag="拼多多·打卡", timeout=120
 
 [MitM]
-hostname = %APPEND% m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
+hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
