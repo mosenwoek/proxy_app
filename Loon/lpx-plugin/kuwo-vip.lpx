@@ -1,7 +1,8 @@
 #!name=酷我音乐 VIP
 #!desc=去除全局广告、解锁会员权限、支持切换音质（最高无损）。首次使用需在 BoxJS「酷我音乐」里填写「我同意」。
 #!author=𝐎𝐍𝐙𝟑𝐕[https://github.com/Yuheng0101/X],mosen[https://github.com/mosenwoek],moyan[https://t.me/tgxiaoxizf_bot]
-#!homepage=https://t.me/onz3v_channel
+#!openUrl=kuwo://
+#!homepage=https://apps.apple.com/cn/app/%E9%85%B7%E6%88%91%E9%9F%B3%E4%B9%90-%E5%A5%BD%E9%9F%B3%E8%B4%A8%E7%94%A8%E9%85%B7%E6%88%91/id523105082
 #!feedback=https://t.me/onz3v_group
 #!icon=https://raw.githubusercontent.com/mosenwoek/icons/refs/heads/main/kuwo.png
 #!tag=音乐,工具
