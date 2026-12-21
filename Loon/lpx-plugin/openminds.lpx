@@ -47,4 +47,4 @@ response if ${url} ~= /^https:\/\/openminds\.one\/api\/v1\/auth\/(login|refresh)
 cron ${om_cron} then script("https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/OpenMinds_Task.js", {${om_debug}, ${om_rewards}}) with enable=${om_claim}, tag="OpenMinds·每日领取", timeout=60
 
 [MitM]
-hostname = %APPEND% openminds.one
+hostname = openminds.one
