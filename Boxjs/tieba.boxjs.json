@@ -1,0 +1,45 @@
+{
+  "id": "mosen.tieba",
+  "name": "百度贴吧签到",
+  "keys": [
+    "CookieTB",
+    "BDTB_DailyBonus_Mode",
+    "BDTB_DailyBonus_notify"
+  ],
+  "settings": [
+    {
+      "id": "CookieTB",
+      "name": "Cookie（自动抓取）",
+      "val": "",
+      "type": "textarea",
+      "desc": "打开贴吧 App「我的」页面后脚本自动保存。也可手动抓取后粘贴。⚠️ 含登录凭证，勿分享"
+    },
+    {
+      "id": "BDTB_DailyBonus_Mode",
+      "name": "签到模式",
+      "val": "0",
+      "type": "selects",
+      "items": [
+        { "key": "0", "label": "自动切换（默认）" },
+        { "key": "1", "label": "串行（稳定）" },
+        { "key": "2", "label": "并行（快，贴吧多时可能崩）" }
+      ],
+      "desc": "0=贴吧≥30自动并行；1=串行；2=并行"
+    },
+    {
+      "id": "BDTB_DailyBonus_notify",
+      "name": "每几个吧合并通知",
+      "val": "20",
+      "type": "text",
+      "desc": "签到结果每 N 个贴吧合并成一条通知，默认 20"
+    }
+  ],
+  "author": "NobyDa[https://github.com/NobyDa/Script], mosen[https://github.com/mosenwoek], moyan[https://t.me/tgxiaoxizf_bot]",
+  "repo": "https://github.com/mosenwoek/proxy_app",
+  "script": "https://raw.githubusercontent.com/NobyDa/Script/master/BDTieBa-DailyBonus/TieBa.js",
+  "icon": "https://raw.githubusercontent.com/NobyDa/mini/master/Color/tieba.png",
+  "icons": [
+    "https://raw.githubusercontent.com/NobyDa/mini/master/Color/tieba.png",
+    "https://raw.githubusercontent.com/NobyDa/mini/master/Color/tieba.png"
+  ]
+}
