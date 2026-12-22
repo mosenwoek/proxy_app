@@ -1,0 +1,42 @@
+#!name=百度贴吧签到
+#!desc=百度贴吧每日签到，自动签到所有关注的贴吧并汇总通知。打开贴吧 App「我的」页面自动抓取 Cookie（弹「写入百度贴吧Cookie成功」）；之后每天定时自动签到。核心脚本用 NobyDa 原版。
+#!author=NobyDa[https://github.com/NobyDa/Script], mosen[https://github.com/mosenwoek], moyan[https://t.me/tgxiaoxizf_bot]
+#!homepage=https://tieba.baidu.com
+#!openUrl=tieba://
+#!feedback=https://t.me/onnz3v_group
+#!icon=https://raw.githubusercontent.com/NobyDa/mini/master/Color/tieba.png
+#!tag=签到,工具
+#!loon_version=3.5.1(983)
+#!date=2026-12-23
+#!type=normal
+
+# ─────────────────────────────────────────────────────────────
+#  【使用流程】
+#  1) 装上插件，打开 MitM（hostname 自动追加贴吧域名）
+#  2) 打开百度贴吧 App → 「我的」页面 → 自动抓取 Cookie
+#     → 弹「写入百度贴吧Cookie成功 🎉」
+#  3) 之后每天定时自动签到所有关注的贴吧
+#  4) 抓到 Cookie 后可关掉「抓取 Cookie」开关省性能
+#
+#  【脚本来源】NobyDa 原版 TieBa.js（多平台兼容，Loon 走 isSurge 分支）
+#  【存储 key】CookieTB（脚本自动写入，勿手改）
+#  【可选参数】BDTB_DailyBonus_Mode（0自动/1串行/2并行）、
+#             BDTB_DailyBonus_notify（每多少吧合并一条通知，默认20）
+# ─────────────────────────────────────────────────────────────
+
+[Argument]
+tb_capture = switch,true,tag=抓取 Cookie,desc=拦截登录接口自动保存 Cookie（BDUSS）。抓到后可关掉
+tb_sign = switch,true,tag=每日签到,desc=关闭后 cron 不再执行
+tb_cron = input,"40 8 * * *",type=string,tag=签到定时,desc=五段 Cron：分 时 日 月 周。默认每天 08:40
+
+[Script]
+
+# ── 阶段一：抓取 Cookie（贴吧 App 登录时触发）──────────────
+# 与 NobyDa 官方 Loon 脚本订阅一致
+request if ${url} ~= /^https?:\/\/(c\.tieba|tiebac)\.baidu\.com\/c\/s\/login/ then script("https://raw.githubusercontent.com/NobyDa/Script/master/BDTieBa-DailyBonus/TieBa.js") with enable=${tb_capture}, tag="百度贴吧·抓取 Cookie", timeout=60
+
+# ── 阶段二：每日签到（cron）───────────────────────────────
+cron ${tb_cron} then script("https://raw.githubusercontent.com/NobyDa/Script/master/BDTieBa-DailyBonus/TieBa.js") with enable=${tb_sign}, tag="百度贴吧·签到", timeout=300
+
+[MITM]
+hostname = c.tieba.baidu.com, tiebac.baidu.com
