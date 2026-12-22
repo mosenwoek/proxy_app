@@ -127,22 +127,29 @@ function captureCookie() {
         const url = ($request && $request.url) || "";
         dbg("拦截到 home.php 请求：" + url.slice(0, 80));
 
-        // 取请求头 Cookie
-        let cookie = "";
+        // H2 请求的 Cookie 是【多行独立 cookie: 头】，必须全部收集合并
+        const parts = [];
         for (const k of Object.keys(headers)) {
-            if (k.toLowerCase() === "cookie") {
-                const v = headers[k];
-                cookie = Array.isArray(v) ? v.join("; ") : String(v);
-                break;
-            }
+            if (k.toLowerCase() !== "cookie") continue;
+            const v = headers[k];
+            if (Array.isArray(v)) parts.push(...v);
+            else parts.push(String(v));
         }
+        let cookie = parts.filter(Boolean).join("; ");
+        dbg("收集到 " + parts.length + " 个 Cookie 头，合并长度 " + cookie.length);
 
-        // 必须包含登录态字段（htVC_ 等），否则是未登录的游客请求
-        if (!cookie || !/(htVC_|htMt_d|htSec)_/i.test(cookie)) {
-            dbg("Cookie 里没有登录态字段（htVC_*），跳过（游客请求）");
+        // 精确匹配登录态核心字段 htVC_<数字>_auth
+        // （htVC_2132_checkfollow/lastact/sid 这些会话标记未登录也有，不能当凭证）
+        const hasAuth = /htVC_\d+_auth\s*=\s*[^;\s]{10,}/i.test(cookie);
+        if (!hasAuth) {
+            dbg("Cookie 里没有登录凭证字段（htVC_<数字>_auth），跳过（未登录请求）");
             $done({});
             return;
         }
+
+        // 只保留 htVC_ 开头的 cookie（去掉百度统计等无关项）
+        const keep = cookie.split("; ").filter(c => /^htVC_\d+_/i.test(c));
+        cookie = keep.join("; ");
 
         const old = storeRead(COOKIE_KEY);
         if (cookie === old) {
@@ -153,7 +160,7 @@ function captureCookie() {
 
         storeWrite(cookie, COOKIE_KEY);
         notify("Cookie 获取成功", "吾爱破解登录凭证已保存，每日自动签到");
-        dbg("已保存 Cookie，长度 " + cookie.length + "（旧长度 " + old.length + "）");
+        dbg("已保存 Cookie，长度 " + cookie.length + "，字段数 " + keep.length);
     } catch (e) {
         dbg("capture 异常：" + (e && e.message));
     }
@@ -165,7 +172,7 @@ function captureCookie() {
  * ============================================================ */
 async function doSign() {
     const cookie = storeRead(COOKIE_KEY);
-    if (!cookie || !/(htVC_|htMt_d|htSec)_/i.test(cookie)) {
+    if (!cookie || !/htVC_\d+_auth\s*=/i.test(cookie)) {
         notify("🚫 未获取到 Cookie",
             "请先点插件「主页」打开吾爱破解并登录\n登录后脚本自动抓取 Cookie");
         return;
