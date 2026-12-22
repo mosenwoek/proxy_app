@@ -147,6 +147,10 @@ async function doSign() {
 
         if (resp.status === 403) {
             msg = "服务器暂停签到 ⚠️";
+        } else if (/wzws-waf|waf_text_verify|验证码访问|请完成安全验证|Please enable JavaScript/.test(resp.text)) {
+            // 网宿 WAF 拦截（JS 挑战 / 文字验证码）—— 脚本无法通过
+            msg = "被吾爱破解 WAF 拦截 ⚠️\n请用浏览器打开 52pojie 手动签到，或换出口 IP 再试";
+            dbg("WAF 拦截页（长度 " + resp.text.length + "）");
         } else if (resp.text.match(/ÒÑÍê³É|恭喜您|恭喜你|签到成功/)) {
             msg = "签到成功 🎉";
         } else if (resp.text.match(/ÄúÒÑ|下期再来|已签|重复|已提交/)) {
