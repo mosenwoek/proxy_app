@@ -1,0 +1,46 @@
+#!name=吾爱破解签到
+#!desc=吾爱破解（52pojie）每日签到领金币/积分。首次使用：点「主页」打开吾爱破解登录页并登录，脚本自动抓取 Cookie（弹「Cookie 获取成功」）；之后每天定时自动签到。
+#!author=NobyDa, 𝐎𝐍𝐙𝟑𝐕[https://github.com/Yuheng0101/X], mosen[https://github.com/mosenwoek], moyan[https://t.me/tgxiaoxizf_bot]
+#!homepage=https://www.52pojie.cn/home.php
+#!openUrl=https://www.52pojie.cn/home.php
+#!feedback=https://t.me/onz3v_group
+#!icon=https://raw.githubusercontent.com/Yuheng0101/X/main/Assets/52pojie.png
+#!tag=签到,工具
+#!loon_version=3.5.1(983)
+#!date=2026-12-23
+#!type=normal
+
+# ─────────────────────────────────────────────────────────────
+#  【使用流程】
+#  1) 装上插件，打开 MitM（hostname 自动追加 www.52pojie.cn）
+#  2) 点「主页/快捷打开」→ 打开吾爱破解并登录账号
+#     → 自动抓取 Cookie，弹「Cookie 获取成功」
+#  3) 之后每天定时自动签到，无需再登录
+#  4) 抓到 Cookie 后建议关掉「抓取 Cookie」开关
+#     （原脚本说明：获取 Cookie 后请禁用并移除主机名，以免产生不必要的 MitM）
+#     Cookie 失效时再打开重新抓即可
+#
+#  【抓取 + 签到一体】
+#  抓取和签到用同一个脚本（NobyDa 原版结构），规则分开控制：
+#     · 「抓取 Cookie」开关 → 控制登录时的 request 抓取规则
+#     · 「每日签到」开关   → 控制定时 cron
+# ─────────────────────────────────────────────────────────────
+
+[Argument]
+pj_capture = switch,true,tag=抓取 Cookie,desc=拦截 home.php 请求自动保存 Cookie。抓到后可关掉，掉登录态时再打开
+pj_sign = switch,true,tag=每日签到,desc=关闭后 cron 不再执行
+pj_cron = input,"0 9 * * *",type=string,tag=签到定时,desc=五段 Cron：分 时 日 月 周。默认每天 09:00
+pj_debug = switch,false,tag=调试日志
+
+[Script]
+
+# ── 阶段一：抓取 Cookie（登录/刷新 home.php 时触发）────────
+# enable=${pj_capture} —— 插件里的「抓取 Cookie」开关
+request if ${url} ~= /^https:\/\/www\.52pojie\.cn\/home\.php\?/ then script("https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/52pojie_Task.js") with enable=${pj_capture}, tag="吾爱破解·抓取 Cookie", timeout=20
+
+# ── 阶段二：每日签到（cron）───────────────────────────────
+# enable=${pj_sign} —— 插件里的「每日签到」开关
+cron ${pj_cron} then script("https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/52pojie_Task.js") with enable=${pj_sign}, tag="吾爱破解·签到", timeout=60
+
+[MitM]
+hostname = www.52pojie.cn
