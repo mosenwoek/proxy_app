@@ -2,20 +2,21 @@
   "id": "mosen.52pojie",
   "name": "吾爱破解签到",
   "keys": [
-    "Cookie52pojie",
-    "pj_debug"
+    "wuai_cookie",
+    "wuai_debug",
+    "wuai_bark_key"
   ],
   "settings": [
     {
-      "id": "Cookie52pojie",
-      "name": "Cookie（自动抓取）",
+      "id": "wuai_cookie",
+      "name": "Cookie",
       "val": "",
       "type": "textarea",
-      "desc": "登录吾爱破解后脚本自动保存。也可手动从浏览器抓取后粘贴。⚠️ 含登录凭证，勿分享备份"
+      "desc": "登录 www.52pojie.cn/home.php 后脚本自动保存。也可手动抓取后粘贴"
     },
     {
-      "id": "pj_debug",
-      "name": "调试日志",
+      "id": "wuai_debug",
+      "name": "调试模式",
       "val": "false",
       "type": "selects",
       "items": [
@@ -28,12 +29,19 @@
           "label": "开启"
         }
       ],
-      "desc": "开启后输出 Cookie 长度、HTTP 状态、响应关键字判断等"
+      "desc": "开启后输出调试日志"
+    },
+    {
+      "id": "wuai_bark_key",
+      "name": "Bark 密钥",
+      "val": "",
+      "type": "text",
+      "desc": "可选：Bark 推送密钥"
     }
   ],
-  "author": "NobyDa, 𝐎𝐍𝐙𝟑𝐕, mosen[https://github.com/mosenwoek], moyan[https://t.me/tgxiaoxizf_bot]",
+  "author": "ONZ3V[https://github.com/Yuheng0101/X], mosen[https://github.com/mosenwoek], moyan[https://t.me/tgxiaoxizf_bot]",
   "repo": "https://github.com/mosenwoek/proxy_app",
-  "script": "https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/52pojie_Task.js",
+  "script": "https://raw.githubusercontent.com/Yuheng0101/X/main/Tasks/52pojie.js",
   "icon": "https://raw.githubusercontent.com/Yuheng0101/X/main/Assets/52pojie.png",
   "icons": [
     "https://raw.githubusercontent.com/Yuheng0101/X/main/Assets/52pojie.png",
