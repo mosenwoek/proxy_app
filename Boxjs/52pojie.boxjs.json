@@ -1,0 +1,42 @@
+{
+  "id": "mosen.52pojie",
+  "name": "吾爱破解签到",
+  "keys": [
+    "Cookie52pojie",
+    "pj_debug"
+  ],
+  "settings": [
+    {
+      "id": "Cookie52pojie",
+      "name": "Cookie（自动抓取）",
+      "val": "",
+      "type": "textarea",
+      "desc": "登录吾爱破解后脚本自动保存。也可手动从浏览器抓取后粘贴。⚠️ 含登录凭证，勿分享备份"
+    },
+    {
+      "id": "pj_debug",
+      "name": "调试日志",
+      "val": "false",
+      "type": "selects",
+      "items": [
+        {
+          "key": "false",
+          "label": "关闭"
+        },
+        {
+          "key": "true",
+          "label": "开启"
+        }
+      ],
+      "desc": "开启后输出 Cookie 长度、HTTP 状态、响应关键字判断等"
+    }
+  ],
+  "author": "NobyDa, 𝐎𝐍𝐙𝟑𝐕, mosen[https://github.com/mosenwoek], moyan[https://t.me/tgxiaoxizf_bot]",
+  "repo": "https://github.com/mosenwoek/proxy_app",
+  "script": "https://raw.githubusercontent.com/mosenwoek/proxy_app/refs/heads/main/All-Task.js/52pojie_Task.js",
+  "icon": "https://raw.githubusercontent.com/Yuheng0101/X/main/Assets/52pojie.png",
+  "icons": [
+    "https://raw.githubusercontent.com/Yuheng0101/X/main/Assets/52pojie.png",
+    "https://raw.githubusercontent.com/Yuheng0101/X/main/Assets/52pojie.png"
+  ]
+}
