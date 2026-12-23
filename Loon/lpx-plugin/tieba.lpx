@@ -2,7 +2,7 @@
 #!desc=百度贴吧每日签到，自动签到所有关注的贴吧并汇总通知。打开贴吧 App「我的」页面自动抓取 Cookie（弹「写入百度贴吧Cookie成功」）；之后每天定时自动签到。核心脚本用 NobyDa 原版。
 #!author=NobyDa[https://github.com/NobyDa/Script], mosen[https://github.com/mosenwoek], moyan[https://t.me/tgxiaoxizf_bot]
 #!homepage=https://tieba.baidu.com
-#!openUrl=tieba://
+#!openUrl=https://tieba.baidu.com/index/tbwise/forum
 #!feedback=https://t.me/onnz3v_group
 #!icon=https://raw.githubusercontent.com/NobyDa/mini/master/Color/tieba.png
 #!tag=签到,工具
@@ -31,12 +31,15 @@ tb_cron = input,"40 8 * * *",type=string,tag=签到定时,desc=五段 Cron：分
 
 [Script]
 
-# ── 阶段一：抓取 Cookie（贴吧 App 登录时触发）──────────────
-# 与 NobyDa 官方 Loon 脚本订阅一致
+# ── 阶段一：抓取 Cookie ────────────────────────────────────
+# 实测：贴吧「我的」页面的 gethistoryforum 接口带 BDUSS
+# c/s/login 是登录接口但新版 App 不一定走这条
+request if ${url} ~= /^https:\/\/tieba\.baidu\.com\/c\/f\/forum\/gethistoryforum/ then script("https://raw.githubusercontent.com/NobyDa/Script/master/BDTieBa-DailyBonus/TieBa.js") with enable=${tb_capture}, tag="百度贴吧·抓取 Cookie", timeout=60
+
 request if ${url} ~= /^https?:\/\/(c\.tieba|tiebac)\.baidu\.com\/c\/s\/login/ then script("https://raw.githubusercontent.com/NobyDa/Script/master/BDTieBa-DailyBonus/TieBa.js") with enable=${tb_capture}, tag="百度贴吧·抓取 Cookie", timeout=60
 
 # ── 阶段二：每日签到（cron）───────────────────────────────
 cron ${tb_cron} then script("https://raw.githubusercontent.com/NobyDa/Script/master/BDTieBa-DailyBonus/TieBa.js") with enable=${tb_sign}, tag="百度贴吧·签到", timeout=300
 
 [MITM]
-hostname = c.tieba.baidu.com, tiebac.baidu.com
+hostname = tieba.baidu.com, c.tieba.baidu.com, tiebac.baidu.com
